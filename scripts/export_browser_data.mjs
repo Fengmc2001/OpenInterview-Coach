@@ -33,6 +33,7 @@ const browserQuestions = {
 
 const outputs = new Map([
   ['public/data/questions.js', asScript('INTERVIEW_DATA', browserQuestions)],
+  ['public/data/interface.js', asScript('COACH_COPY', readJson('content/interface.json'))],
   ['public/data/guide.js', asScript('GUIDE_DATA', guide)],
 ]);
 

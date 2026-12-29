@@ -31,12 +31,13 @@
     "privacy:scan": "node scripts/privacy_gate.mjs",
     "verify:pages": "node scripts/verify_pages_build.mjs",
     "audio:generate": "python3 scripts/generate_audio.py",
-    "docs:check": "node scripts/check_trilingual_readme.mjs",
+    "test:coach": "node --test scripts/test_coach.mjs",
+    "docs:check": "node scripts/check_trilingual_readme.mjs && npm run test:coach",
     "audit:prod": "npm audit --omit=dev",
     "test": "npm run validate && npm run content:check && npm run privacy:scan && npm run docs:check && npm run audit:prod && npm run lint && npm run build:pages && npm run verify:pages"
   },
   "dependencies": {
-    "next": "16.3.3",
+    "next": "16.5.3",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },

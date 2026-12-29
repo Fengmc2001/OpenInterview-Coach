@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import process from 'node:process';
 
 const root = resolve(import.meta.dirname, '..');
-const readmePath = resolve(root, 'README.md');
+const readmePath = resolve(root, 'GUIDE.md');
 const source = readFileSync(readmePath, 'utf8');
 const withoutCode = source.replace(/```[\s\S]*?```/gu, '');
 const labels = [...withoutCode.matchAll(/\*\*(English|简体中文|日本語)[.:：。]?\*\*/gu)].map((match) => match[1]);
@@ -36,10 +36,17 @@ for (let index = 0; index < labels.length; index += 3) {
   if (new Set(group).size !== 3) errors.push(`Language group ${index / 3 + 1} is incomplete.`);
 }
 
+for (const [name, other] of [['README.md', 'README.en.md'], ['README.en.md', 'README.md']]) {
+  const page = readFileSync(resolve(root, name), 'utf8');
+  for (const target of [other, 'GUIDE.md', 'content/questions.json', 'public/coach.html']) {
+    if (!page.includes('](' + target + ')')) errors.push(name + ' needs a link to ' + target);
+  }
+}
+
 if (errors.length) {
-  console.error('Trilingual README check failed:');
+  console.error('Trilingual guide and localized README check failed:');
   errors.forEach((error) => console.error(`- ${error}`));
   process.exitCode = 1;
 } else {
-  console.log(`Trilingual README check passed: ${headings.length} headings and ${labels.length / 3} English-Chinese-Japanese groups.`);
+  console.log(`Trilingual guide and localized README check passed: ${headings.length} headings and ${labels.length / 3} English-Chinese-Japanese groups.`);
 }
