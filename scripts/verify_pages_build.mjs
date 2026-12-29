@@ -54,7 +54,7 @@ function main() {
   if (!existsSync(coachPath)) throw new Error(`Missing shared interview application: ${coachPath}`);
   const coachHtml = readFileSync(coachPath, 'utf8');
   const coachMarkers = [
-    '--paper:    #F4F1E6',
+    '--paper:    #FFFFFF',
     'id="shadowView"',
     'id="interviewView"',
     'id="guideView"',
